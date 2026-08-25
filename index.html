@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Space Wars — Cinematronics-style vector duel. You fly the Needle; the computer flies the Wedge."
+    />
+    <meta name="theme-color" content="#020308" />
+    <title>Space Wars</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud">
+        <div class="hud-item">
+          <span class="label">YOU</span>
+          <span id="score-you">0</span>
+        </div>
+        <div class="hud-item meters">
+          <div class="meter">
+            <span class="label">FUEL</span>
+            <div class="bar" aria-label="Fuel"><div id="fuel-fill"></div></div>
+          </div>
+          <div class="meter">
+            <span class="label">AMMO</span>
+            <span id="ammo">••••••••</span>
+          </div>
+        </div>
+        <div class="hud-item title">SPACE WARS</div>
+        <div class="hud-item">
+          <span class="label">TIME</span>
+          <span id="time">1:30</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">HYPER</span>
+          <span id="hyper">3</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">CPU</span>
+          <span id="score-cpu">0</span>
+        </div>
+      </header>
+
+      <div class="game-wrap">
+        <canvas id="game" width="960" height="720" aria-label="Space Wars playfield"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-panel">
+            <h1 id="overlay-title">SPACE WARS</h1>
+            <p id="overlay-message">
+              Needle (you) vs Wedge (computer). Gravity from the star, wraparound space, glancing
+              hits blow off drives.
+            </p>
+            <ul class="controls">
+              <li><kbd>Left</kbd> <kbd>Right</kbd> Rotate</li>
+              <li><kbd>Up</kbd> Thrust</li>
+              <li><kbd>Space</kbd> Fire</li>
+              <li><kbd>Down</kbd> / <kbd>H</kbd> Hyperspace</li>
+              <li><kbd>P</kbd> Pause</li>
+            </ul>
+            <p class="touch-hint">iPad: left thumb pad steers, FIRE / HYPER on the right.</p>
+            <p id="prompt" class="prompt blink">
+              Press <kbd>Enter</kbd> / <kbd>Space</kbd> or tap <strong>START</strong>
+            </p>
+            <div class="overlay-actions">
+              <button type="button" id="btn-start" class="menu-btn">START</button>
+              <button type="button" id="btn-mute" class="menu-btn ghost" aria-pressed="true">
+                SOUND ON
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="touch-layer" class="touch-layer">
+          <div class="pad pad-left" id="pad-move" aria-label="Thumb pad: left/right rotate, up thrust">
+            <div class="pad-well">
+              <span class="pad-label up">THRUST</span>
+              <span class="pad-label left">◀</span>
+              <span class="pad-label right">▶</span>
+              <div class="pad-knob" id="pad-knob"></div>
+            </div>
+          </div>
+          <div class="pad pad-right">
+            <button type="button" id="btn-hyper" class="touch-btn hyper">HYPER</button>
+            <button type="button" id="btn-fire" class="touch-btn fire">FIRE</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        You are cyan Needle · CPU is amber Wedge · edt-spacewars-web v0.1.0
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

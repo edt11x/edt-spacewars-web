@@ -1,0 +1,20 @@
+{
+  "name": "edt-spacewars-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Space Wars — vector arcade duel in the browser. Human vs computer. Vite static build for grok.me.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^8.1.1",
+    "vitest": "^3.2.4"
+  }
+}
